@@ -171,6 +171,14 @@
 		},
 		"protocols": {
 			"bgpd": {
+				"as": {
+					"as1r1": 1,
+					"as1r2": 1,
+					"as2r1": 2,
+					"as2r2": 2,
+					"as3r1": 3,
+					"as3r2": 3
+				},
 				"neighbors": {
 					"as1r1": [
 						{"ip": "1.0.0.2", "asn":  1},

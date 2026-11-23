@@ -118,6 +118,9 @@ or values of the wrong type are reported and the run is aborted.
     },
     "protocols": { # Checks on routing protocols
       "bgpd": { # Specific checks for BGP
+        "as": { # Check that the device BGP process is configured with the specified (local) AS number
+          "<device_name>": <asn>,
+        },
         "neighbors": { # Check that a peering is up between the device and the specified neighbour ip
           "<device_name>": [
             {

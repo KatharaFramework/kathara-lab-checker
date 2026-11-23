@@ -154,6 +154,11 @@
             "networks": true,
             "injections": true,
             "commands": true,
+            "as": {
+              "description": "Expected local AS number of each device",
+              "type": "object",
+              "additionalProperties": {"type": "integer"}
+            },
             "neighbors": {
               "type": "object",
               "additionalProperties": {

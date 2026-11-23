@@ -271,6 +271,7 @@ DEVICES_AS_KEYS = [
     ("test", "protocols", "*", "commands"),
     ("test", "protocols", "*", "neighbors"),
     ("test", "protocols", "*", "routes"),
+    ("test", "protocols", "bgpd", "as"),
     ("test", "protocols", "bgpd", "evpn_sessions"),
     ("test", "protocols", "bgpd", "vtep_devices"),
     ("test", "protocols", "ospfd", "interfaces"),

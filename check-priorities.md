@@ -30,7 +30,8 @@ The checks are categorized into specific ranges, according to the following tabl
 | BridgeCheck                 | 60             |  
 | ReachabilityCheck           | 70             |  
 | DaemonCheck                 | 80             |  
-| BGPNeighborCheck            | 1010           |  # Protocol Checks
+| BGPLocalASCheck             | 1005           |  # Protocol Checks
+| BGPNeighborCheck            | 1010           |  
 | BGPRoutesCheck              | 1020           |  
 | EVPNSessionCheck            | 1030           |  
 | VTEPCheck                   | 1040           |  
