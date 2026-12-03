@@ -92,7 +92,14 @@ def run_on_single_network_scenario(
         logger.info(f"Undeploying network scenario in case it was running...")
         manager.undeploy_lab(lab=lab)
         logger.info(f"Deploying network scenario...")
-        manager.deploy_lab(lab=lab)
+        try:
+            manager.deploy_lab(lab=lab)
+        except Exception as e:
+            logger.warning(f"{str(e)} Skipping directory")
+            manager.undeploy_lab(lab=lab)
+            check_results = [FailedCheck("The network scenario cannot be deployed", str(e))]
+            test_collector.add_check_results(lab_name, check_results)
+            return test_collector
 
         logger.info(f"Waiting convergence...")
         time.sleep(configuration["convergence_time"])
