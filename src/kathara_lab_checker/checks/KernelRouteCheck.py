@@ -174,6 +174,13 @@ class KernelRouteCheck(AbstractCheck):
                     ]
                 else:
                     raise Exception("Strange nexthop: ", current_nexthop)
+            elif "type" in route:
+                # blackhole/unreachable/prohibit/throw routes have no gateway nor device
+                nexthops = [(None, route["type"])]
+            elif "dev" in route:
+                nexthops = [(None, route["dev"])]
+            else:
+                raise Exception("Strange route: ", route)
             # iproute2 omits the protocol when it is "boot" (e.g., routes added with `ip route add`), treat them as static
             routes[dst] = {"nexthops": set(nexthops), "protocol": route.get("protocol", "static")}
         return routes
